@@ -1,0 +1,9 @@
+[project]
+name = "closebooks"
+version = "0.1.0"
+description = "Zero-key, dual-lens year-end book-closing & bank-CSV reconciliation agent on Fly.io Sprites 2 + Box Connector"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
