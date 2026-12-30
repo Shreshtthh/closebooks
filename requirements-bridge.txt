@@ -1,0 +1,3 @@
+# CloseBooks (cb-bridge) uses Python 3.12+ stdlib for HTTP/SSE/SQLite/Gateway
+# Zero mandatory third-party deps on cb-bridge keeps cold wakes <1s and eliminates pip/egress friction!
+pytest>=8.0.0
