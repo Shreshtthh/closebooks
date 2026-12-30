@@ -1,0 +1,1 @@
+"""CloseBooks bridge package (runs on cb-bridge Sprite)."""
