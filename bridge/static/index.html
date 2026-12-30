@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloseBooks — Zero-Key Dual-Lens Year-End Book Closing on Fly.io Sprites 2 + Box</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Sticky Top Zero-Trust & Infrastructure Attestation Strip -->
+  <header class="proof-strip">
+    <div class="proof-strip-inner">
+      <div class="brand-cluster">
+        <span class="brand-mark">CB</span>
+        <span class="brand-name">CloseBooks</span>
+        <span class="brand-tag">Sprites 2 &times; Box Connector</span>
+      </div>
+      <div class="proof-pills" id="proofPills">
+        <span class="pill pill-ok" id="pillSecrets">0 Keys in VM Env</span>
+        <span class="pill pill-ok" id="pillWorkers">Workers: 0 Connectors (403)</span>
+        <span class="pill pill-ok" id="pillEgress">Worker Egress: DENY-ALL</span>
+        <span class="pill pill-info" id="pillBoots">VM Wipes: Ready</span>
+        <span class="pill pill-info" id="pillBoxVer">Box Output: —</span>
+        <button class="pill pill-btn" id="btnEvidence" type="button">curl /api/evidence</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Control Bar -->
+    <section class="hero-card">
+      <div class="hero-copy">
+        <h1>Close your 2026 books in Box—without trusting an AI to do math or touch your originals.</h1>
+        <p class="hero-sub">
+          Two internet-blocked Sprites 2 worker microVMs get wiped to golden checkpoints in parallel:
+          <strong>Lens A</strong> parses raw digital streams while <strong>Lens B</strong> renders 200-DPI pages for per-token OCR cross-examination.
+          An off-Sprite LLM matches card settlement lags, a deterministic <strong>6-invariant Decimal Gate</strong> enforces cent-level conservation, and verified workbooks commit back as rollback-able <strong>Box file versions</strong>.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="btnRunAudit" type="button">
+          <span class="btn-dot"></span>
+          <span id="btnRunLabel">Run Live 3-Sprite Audit</span>
+        </button>
+        <div class="hero-secondary-row">
+          <a class="btn btn-secondary disabled" id="btnDownloadXlsx" href="/api/download/xlsx" download>
+            Download Box .xlsx
+          </a>
+          <button class="btn btn-ghost" id="btnResetSession" type="button" title="Clear session answers &amp; replay v1 &rarr; v2">
+            Reset Session
+          </button>
+        </div>
+        <div class="session-caption">
+          Isolated Judge Session: <code id="sessionBadge">loading...</code> &middot; <span id="costBadge">$0.0000 / run</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Async SSE 7-Stage Pipeline Tracker -->
+    <section class="pipeline-card">
+      <div class="section-hdr">
+        <h2>Live Multi-Sprite Execution Pipeline <span class="live-tag" id="pipelineStatusTag">IDLE</span></h2>
+        <span class="mono-dim" id="pipelineTimer">—</span>
+      </div>
+      <div class="stage-grid" id="stageGrid">
+        <div class="stage-step" data-stage="box_sync">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <div class="step-title">Box Gateway Sync</div>
+            <div class="step-desc">Off-Sprite OAuth read</div>
+          </div>
+        </div>
+        <div class="stage-step" data-stage="worker_wipe_stage1">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <div class="step-title">Parallel sprite.restore</div>
+            <div class="step-desc">Wipe Worker A &amp; B</div>
+          </div>
+        </div>
+        <div class="stage-step" data-stage="dual_lens_parallel">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <div class="step-title">Lens A &parallel; Lens B</div>
+            <div class="step-desc">Stream vs 200-DPI OCR</div>
+          </div>
+        </div>
+        <div class="stage-step" data-stage="agent_reasoning">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <div class="step-title">Agent Brain</div>
+            <div class="step-desc">Lags, rules &amp; Q&amp;A</div>
+          </div>
+        </div>
+        <div class="stage-step" data-stage="mechanical_pre_gate">
+          <div class="step-num">5</div>
+          <div class="step-body">
+            <div class="step-title">6-Invariant Gate</div>
+            <div class="step-desc">Deterministic Decimal</div>
+          </div>
+        </div>
+        <div class="stage-step" data-stage="duckdb_reconcile">
+          <div class="step-num">6</div>
+          <div class="step-body">
+            <div class="step-title">Wipe #2 + DuckDB</div>
+            <div class="step-desc">SQL + 4-tab .xlsx</div>
+          </div>
+        </div>
+        <div class="stage-step" data-stage="box_version_commit">
+          <div class="step-num">7</div>
+          <div class="step-body">
+            <div class="step-title">Box Version Commit</div>
+            <div class="step-desc">upload/files/{id}/content</div>
+          </div>
+        </div>
+      </div>
+      <div class="live-log-bar" id="liveLogBar">
+        Click <strong>Run Live 3-Sprite Audit</strong> to stream live worker wipes, dual-lens forensics, and Box version commits over SSE.
+      </div>
+    </section>
+
+    <!-- 4-Card CPA Ledger Conservation KPI Row -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Bank Statement Anchor</div>
+        <div class="kpi-value" id="kpiTotalOutflows">$1,342.60</div>
+        <div class="kpi-sub" id="kpiTotalRows">7 December outflow rows</div>
+      </div>
+      <div class="kpi-card kpi-good">
+        <div class="kpi-label">Receipt-Verified Matched</div>
+        <div class="kpi-value" id="kpiMatchedUsd">—</div>
+        <div class="kpi-sub" id="kpiMatchedCount">Run audit to verify</div>
+      </div>
+      <div class="kpi-card kpi-warn">
+        <div class="kpi-label">Documented Open Exceptions</div>
+        <div class="kpi-value" id="kpiExceptionsUsd">—</div>
+        <div class="kpi-sub" id="kpiExceptionsSub">Duplicates + missing receipts</div>
+      </div>
+      <div class="kpi-card" id="kpiVarianceCard">
+        <div class="kpi-label">Unreviewed / Penny Variance</div>
+        <div class="kpi-value" id="kpiQuarantinedUsd">—</div>
+        <div class="kpi-sub" id="kpiVarianceSub">$0.00 unexplained drift</div>
+      </div>
+    </section>
+
+    <!-- Interactive Agent Q&A + Live Box Version Diff Row -->
+    <section class="split-row">
+      <!-- Left: Human-in-the-Loop Quarantine & Learned Rules -->
+      <div class="panel-card">
+        <div class="section-hdr">
+          <h2>Agent Human-in-the-Loop Review</h2>
+          <span class="badge" id="qaCountBadge">0 Pending</span>
+        </div>
+        <div id="questionsContainer" class="qa-body">
+          <p class="empty-hint">Quarantined low-confidence receipts requiring human confirmation appear here after an audit run.</p>
+        </div>
+        <div class="rules-divider"></div>
+        <div class="rules-box">
+          <div class="rules-hdr">
+            <span class="rules-title">Durable SQLite Merchant Memory</span>
+            <span class="mono-dim" id="llmProviderBadge">Model: —</span>
+          </div>
+          <div id="rulesContainer" class="rules-chips">
+            <span class="chip-muted">No confirmed session rules yet</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Box Partner Integration & Version Lineage Diff -->
+      <div class="panel-card">
+        <div class="section-hdr">
+          <h2>Box Partner Vault &amp; Version Lineage</h2>
+          <span class="badge badge-box" id="boxModeBadge">Off-Sprite OAuth</span>
+        </div>
+        <div class="box-safety-note">
+          <strong>Physical Delete Protection:</strong> The Sprites Box Connector blocks <code>DELETE</code> and sharing-admin endpoints at the host gateway. Every CloseBooks update writes a non-destructive <strong>Box file version</strong>.
+        </div>
+        <div id="boxVersionContainer" class="box-ver-body">
+          <p class="empty-hint">Run the audit (v1), then confirm the quarantined receipt above to watch Box bump the same <code>file_id</code> from <strong>Version 1 &rarr; Version 2</strong> live.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual-Lens Document Forensics Grid -->
+    <section class="panel-card">
+      <div class="section-hdr">
+        <h2>Dual-Lens Document Forensics (Why Two Isolated Workers Are Necessary)</h2>
+        <span class="mono-dim">Click any file to inspect actual bytes</span>
+      </div>
+      <div class="forensics-grid" id="forensicsGrid">
+        <!-- Populated dynamically (with preview links ready immediately) -->
+      </div>
+    </section>
+
+    <!-- Reconciled Bank Statement Table -->
+    <section class="panel-card">
+      <div class="section-hdr">
+        <h2>Deterministic DuckDB Bank Statement Reconciliation (DECIMAL 12,2)</h2>
+        <span class="mono-dim" id="headlineBanner">—</span>
+      </div>
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Txn ID</th>
+              <th>Date</th>
+              <th>Bank Descriptor</th>
+              <th class="num">Outflow</th>
+              <th>Status</th>
+              <th>Matched Box File</th>
+              <th class="num">Verified</th>
+              <th>Category &amp; Source</th>
+              <th>Audit Evidence</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerTbody">
+            <tr><td colspan="9" class="empty-cell">Click "Run Live 3-Sprite Audit" above to populate the verified ledger.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Mechanical Gate & Zero-Trust Worker Self-Probe Card -->
+    <section class="panel-card">
+      <div class="section-hdr">
+        <h2>6-Invariant Mechanical Scorer Gate &amp; Worker Self-Probe</h2>
+        <span class="badge badge-ok" id="gateVerdictBadge">Awaiting Run</span>
+      </div>
+      <div class="attest-grid" id="attestGrid">
+        <div class="attest-item"><span class="ak">Stage 1 Worker A Boot ID</span><code id="attBoot1A">—</code></div>
+        <div class="attest-item"><span class="ak">Stage 1 Worker B Boot ID</span><code id="attBoot1B">—</code></div>
+        <div class="attest-item"><span class="ak">Stage 2 Worker A Boot ID (Wiped)</span><code id="attBoot2A">—</code></div>
+        <div class="attest-item"><span class="ak">Worker Granted Connectors</span><code id="attConnCount">—</code></div>
+        <div class="attest-item"><span class="ak">Worker Box/LLM Gateway Probe</span><code id="att403">—</code></div>
+        <div class="attest-item"><span class="ak">Worker Direct Internet Egress</span><code id="attInternet">—</code></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><strong>Disclaimer:</strong> Bookkeeping reconciliation &amp; document organization only &mdash; not tax, legal, or accounting advice.</div>
+    <div class="footer-sub">Built on <strong>Fly.io Sprites 2</strong> (<code>Sprites-Api-Version: 2026-12-01</code>) with off-Sprite <strong>Box</strong> &amp; <strong>LLM</strong> Connectors for Hack-mas 2026.</div>
+  </footer>
+
+  <!-- Modal for Raw File Preview & /api/evidence JSON -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <h3 id="modalTitle">Inspector</h3>
+        <button class="btn-close" id="modalClose" type="button">&times;</button>
+      </div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
