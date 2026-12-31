@@ -212,7 +212,7 @@ class CloseBooksOrchestrator:
         items = [it for it in self.gateway.box_list_folder(str(inbox["id"]), on_retry=on_retry) if it.get("type") == "file"]
         if not items:
             # Auto-seed Inbox on first empty run so a freshly connected demo Box account works immediately!
-            self._emit(run_id, "box_sync", "Empty Box Inbox detected — seeding 6-file YearEnd-2026 demo pack...")
+            self._emit(run_id, "box_sync", "Empty Box Inbox detected: seeding 6-file YearEnd-2026 demo pack...")
             pregenerated_dir = ROOT_DIR / "seed" / "generated_pack"
             if pregenerated_dir.exists() and any(pregenerated_dir.iterdir()):
                 seed_map = {fp.name: fp.read_bytes() for fp in sorted(pregenerated_dir.iterdir()) if fp.is_file()}
