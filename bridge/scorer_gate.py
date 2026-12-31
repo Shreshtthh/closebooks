@@ -289,6 +289,6 @@ def verify_post_reconcile_invariants(
     passed = all(checks.values())
     if not passed:
         failed_names = [k for k, v in checks.items() if not v]
-        raise RuntimeError(f"Mechanical Scorer Gate halted Box commit — failed invariants: {failed_names}")
+        raise RuntimeError(f"Mechanical Scorer Gate halted Box commit (failed invariants: {failed_names})")
 
     return {"passed": True, "checks": checks}
