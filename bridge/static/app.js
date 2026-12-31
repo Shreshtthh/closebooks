@@ -11,7 +11,7 @@
 
   const SEEDED_FILES_PREVIEW = [
     { filename: "bank_statement_dec_2026.csv", hint: "7 December bank outflows ($1,342.60 anchor)" },
-    { filename: "01_cloudhost_dec.pdf", hint: "Clean vector PDF ($142.50) — exposes duplicate bank debit" },
+    { filename: "01_cloudhost_dec.pdf", hint: "Clean vector PDF ($142.50), exposes duplicate bank debit" },
     { filename: "02_hotel_scanner_app.pdf", hint: "Scanner PDF with invisible $130 OCR bug under $180 scan" },
     { filename: "03_apex_design_invoice.pdf", hint: "Vector $400 base + rasterized +$85 rush stamp ($485.00)" },
     { filename: "04_blue_bottle_photo.png", hint: "Rotated -3.5° thermal photo ($48.60, +1d settlement lag)" },
@@ -81,7 +81,7 @@
     const modal = $("modalBackdrop");
     const title = $("modalTitle");
     const content = $("modalContent");
-    title.textContent = `Box Inbox File Preview — ${filename}`;
+    title.textContent = `Box Inbox File Preview: ${filename}`;
     const url = `/api/inbox-preview/${encodeURIComponent(filename)}`;
 
     if (filename.endsWith(".csv")) {
@@ -93,7 +93,7 @@
     } else if (filename.endsWith(".pdf")) {
       content.innerHTML = `
         <p class="mono-dim" style="margin:0 0 0.6rem">
-          Tip: On <code>02_hotel_scanner_app.pdf</code>, try selecting &amp; copying text from the PDF below — your clipboard will copy the invisible <code>$130.00</code> scanner OCR bug while the page visually shows <code>$180.00</code>!
+          Tip: On <code>02_hotel_scanner_app.pdf</code>, try selecting and copying text from the PDF below. Your clipboard will copy the invisible <code>$130.00</code> scanner OCR bug while the page visually shows <code>$180.00</code>!
         </p>
         <iframe src="${url}" height="520"></iframe>`;
     }
@@ -102,7 +102,7 @@
 
   async function openEvidenceModal() {
     const modal = $("modalBackdrop");
-    $("modalTitle").textContent = "Live Cryptographic & Zero-Trust Proof — GET /api/evidence";
+    $("modalTitle").textContent = "Live Cryptographic & Zero-Trust Proof (GET /api/evidence)";
     $("modalContent").innerHTML = `<pre>Fetching /api/evidence...</pre>`;
     modal.classList.remove("hidden");
     const res = await fetch("/api/evidence");
@@ -175,7 +175,7 @@
     }
 
     // Learned + Proposed Rules
-    $("llmProviderBadge").textContent = `Model: ${telem.provider || "fallback"}/${telem.model || "—"} (${telem.mode || "local"})`;
+    $("llmProviderBadge").textContent = `Model: ${telem.provider || "fallback"}/${telem.model || "n/a"} (${telem.mode || "local"})`;
     const learned = res.learned_rules || [];
     const proposed = (res.proposed_rules || []).filter(
       (pr) => !learned.some((lr) => lr.merchant_pattern === pr.merchant_pattern)
@@ -202,8 +202,8 @@
     const provDeep = box.prov_box_url || boxDeepLink(box.prov_file_id, isLiveBox);
     const boxDeepLinksRow = xlsxDeep
       ? `<div class="box-links-row">
-           <a class="box-ext-link" href="${escapeHtml(xlsxDeep)}" target="_blank" rel="noopener">Open Workbook in Box &nearr;</a>
-           ${provDeep ? `<a class="box-ext-link" href="${escapeHtml(provDeep)}" target="_blank" rel="noopener">Open Provenance JSON in Box &nearr;</a>` : ""}
+           <a class="box-ext-link" href="${escapeHtml(xlsxDeep)}" target="_blank" rel="noopener" title="Opens in connected Box owner vault; public visitors can click Download Box .xlsx above without a Box login">Owner Box Workbook &nearr;</a>
+           ${provDeep ? `<a class="box-ext-link" href="${escapeHtml(provDeep)}" target="_blank" rel="noopener" title="Opens Provenance JSON in connected Box owner vault">Owner Box Provenance &nearr;</a>` : ""}
          </div>`
       : "";
     $("boxVersionContainer").innerHTML = `
@@ -271,9 +271,9 @@
         const rowBoxUrl = r.matched_file ? boxDeepLink(inboxMeta[r.matched_file]?.id, isLiveBox) : "";
         const fileCell = r.matched_file
           ? `<a href="#" class="file-link" data-preview="${escapeHtml(r.matched_file)}"><code>${escapeHtml(r.matched_file)}</code></a>${
-              rowBoxUrl ? ` <a class="box-mini-link" href="${escapeHtml(rowBoxUrl)}" target="_blank" rel="noopener">Box &nearr;</a>` : ""
+              rowBoxUrl ? ` <a class="box-mini-link" href="${escapeHtml(rowBoxUrl)}" target="_blank" rel="noopener" title="Opens in connected Box owner vault">Box &nearr;</a>` : ""
             }`
-          : "—";
+          : "None";
         return `
       <tr>
         <td><code>${escapeHtml(r.txn_id)}</code></td>
@@ -282,7 +282,7 @@
         <td class="num">${fmtUsd(r.outflow)}</td>
         <td><span class="st-badge st-${escapeHtml(r.status)}">${escapeHtml(r.status)}</span></td>
         <td>${fileCell}</td>
-        <td class="num">${r.verified_amount ? fmtUsd(r.verified_amount) : "—"}</td>
+        <td class="num">${r.verified_amount ? fmtUsd(r.verified_amount) : "N/A"}</td>
         <td>${escapeHtml(r.category)} <span class="mono-dim">(${escapeHtml(r.rule_source)})</span></td>
         <td>${escapeHtml(r.note)}</td>
       </tr>`;
@@ -291,9 +291,9 @@
 
     // Attestation Grid
     $("gateVerdictBadge").textContent = res.mechanical_gate?.passed ? "6/6 Invariants Passed" : "Gate Halted";
-    $("attBoot1A").textContent = boots.stage1_boot_a || "—";
-    $("attBoot1B").textContent = boots.stage1_boot_b || "—";
-    $("attBoot2A").textContent = boots.stage2_boot_a || "—";
+    $("attBoot1A").textContent = boots.stage1_boot_a || "Pending";
+    $("attBoot1B").textContent = boots.stage1_boot_b || "Pending";
+    $("attBoot2A").textContent = boots.stage2_boot_a || "Pending";
     $("attConnCount").textContent = `${sec.granted_connection_count ?? 0} connectors granted`;
     $("att403").textContent = sec.all_connectors_403 ? "HTTP 403 Forbidden Verified" : "Local / Unprobed";
     $("attInternet").textContent = sec.all_internet_blocked ? "100% Blocked by Host Firewall" : "Local Dev Network";
