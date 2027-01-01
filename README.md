@@ -1,4 +1,4 @@
-# CloseBooks: Zero-Key Dual-Lens Year-End Book Closing on Fly.io Sprites 2 + Box
+# CloseBooks: Zero-Key Dual-Lens Receipt & Book-Closing Agent on Fly.io Sprites 2 + Box
 
 > **Disclaimer:** *Bookkeeping reconciliation and document organization only, not tax, legal, or accounting advice.*
 
@@ -7,20 +7,21 @@
 
 ---
 
-## The Story: Why Nobody Trusts an AI Agent With Their Real Financial Folder
+## The Story: Why Nobody Trusts an AI Agent With Their Real Financial Folders
 
-Every December 31, freelancers, solo founders, and households face the same dreaded folder in cloud storage (`YearEnd-2026/`). Inside is a chaotic pile of digital SaaS PDFs, hotel folios scanned with a phone app, crooked coffee-shop receipt photos, a smudged cab receipt from a rainy night, and a bank statement CSV that has to tie out to the exact cent.
+Every week, every business trip, every monthly credit-card statement, and especially every December year-end close, freelancers, founders, and households dump receipts into a chaotic Box folder (`Monthly-Card-Close/`, `NYC-Client-Trip/`, `Apartment-Move/`, or `YearEnd-2026/`). Inside is always the same messy real-world mix: digital SaaS PDFs, hotel folios scanned with a phone app, crooked coffee-shop receipt photos, a smudged cab receipt from a rainy night, and a bank or card CSV that has to tie out to the exact cent.
 
-Everyone *wants* an AI agent to clean up and reconcile that folder, yet almost nobody trusts a normal AI agent to touch it. Two very rational fears stop them:
+Everyone *wants* a personal AI agent that continuously reconciles those folders week after week, yet almost nobody trusts a normal AI agent to touch them. Two very rational fears stop them:
 
-1. **Fear of irreversible damage and credential exposure:** Pointing a standard agent at your real Box account usually means handing a container an OAuth token or API key with read/write/delete scope. One hallucinated tool call or one prompt-injected invoice from a sketchy vendor could overwrite original receipts, delete tax records, or exfiltrate your cloud credentials.
+1. **Fear of irreversible damage and credential exposure:** Pointing a standard agent at your real Box account usually means handing a container an OAuth token or API key with read/write/delete scope. One hallucinated tool call or one prompt-injected invoice from a sketchy vendor could overwrite original receipts, delete records, or exfiltrate your cloud credentials.
 2. **Fear of silent bad math on messy real-world documents:** Real receipts break single-pass parsers and chatbots in quiet, expensive ways:
    - Phone-scanner apps routinely bake an **invisible, buggy OCR text layer** underneath a crisp page scan (the PDF text stream says `$130.00`, while human eyes and the bank charge both say `$180.00`).
    - Contractors export a `$400.00` vector PDF invoice and slap a **rasterized `+$85.00` PNG rush-fee stamp** onto the bottom (invisible to `pdftotext`).
    - Credit cards settle **1 to 3 days after** a meal under cryptic descriptors like `SQ *BLUE BOTTLE #042`.
    - When a thermal cab receipt's total digit is smudged, a normal LLM **guesses a number anyway** instead of pausing to ask, and floating-point arithmetic silently drifts pennies.
 
-**CloseBooks** was built to solve both problems from first principles using **Fly.io Sprites 2** (`Sprites-Api-Version: 2026-12-01`) and **Sprites Connectors** (**Box** + **DeepSeek / Gemini**):
+**CloseBooks** was built to solve both problems as an **ongoing, year-round personal bookkeeping agent** on **Fly.io Sprites 2** (`Sprites-Api-Version: 2026-12-01`) and **Sprites Connectors** (**Box** + **DeepSeek / Gemini**):
+- **Use it weekly, per-trip, monthly, or at year-end (and it gets smarter every run):** Point it at any Box folder of receipts/invoices and a bank CSV on demand, or let its built-in **Monday 9:00 AM `weekly-close` Sprites Automation** wake up automatically, reconcile the week's new receipt drops, and go right back to sleep. Every merchant categorization rule (`CITY CAB -> Ground Transport`) and human confirmation you approve persists on `cb-bridge`'s durable SQLite disk so future runs auto-classify repeat vendors.
 - **Zero keys in any VM & total cluster internet blackout:** All 3 Sprites (`cb-bridge`, `cb-worker-a`, `cb-worker-b`) hold **zero secrets** and enforce `{"rules":[{"domain":"*","action":"deny"}]}` at the Fly host firewall. And Fly's off-Sprite Box Connector **physically blocks `DELETE` at the gateway**, so originals can never be destroyed.
 - **Triangulated truth across two hardware-wiped microVMs:** Instead of trusting one parser, two zero-connector worker Sprites get wiped to golden checkpoints in parallel (`sprite.restore`) and inspect every file through two incompatible lenses simultaneously (**Lens A: raw digital PDF/CSV streams** vs. **Lens B: 200-DPI rendered page pixels + per-word OCR confidence**). Disagreements expose hidden scanner bugs and image-only fee stamps automatically, while low-confidence smudges (`<75%`) are quarantined for a 1-click human confirmation.
 - **Real LLM agency bounded by deterministic `Decimal` + DuckDB SQL math:** An off-Sprite LLM resolves messy bank descriptors, settlement lags, and reusable merchant rules, while a deterministic **6-invariant Python `Decimal` + DuckDB `DECIMAL(12,2)` gate** forbids floats, blocks unverified amounts, and commits the reconciled 4-tab `.xlsx` workbook back to **Box as rollback-able file versions (`v1 -> v2`)**.
@@ -50,7 +51,7 @@ curl -sSN -X POST "https://cb-bridge-camdn.sprites.app/api/run?stream=ndjson" -d
 
 Many agent demos treat a Sprite like a generic always-on Docker container with an LLM wrapper. CloseBooks is designed around the exact workload shape and security primitives that **only** Sprites 2 + Connectors make clean:
 
-1. **Stateful Year-Round Memory + Intermittent High-Stakes Bursts:** Bookkeeping isn't a 24/7 chat loop; it sleeps 99.9% of the month for pennies, wakes up when new receipts land (or every Monday at 9:00 AM via a Sprites Automation), remembers merchant categorization rules you taught it months ago on its durable SQLite disk, bursts across 3 hardware-isolated Linux microVMs for ~12 seconds (`~$0.0018/run`), and goes right back to sleep.
+1. **Persistent Multi-Run Agent Memory + Intermittent High-Stakes Bursts:** Personal expense reconciliation isn't a 24/7 chat loop, nor is it a one-off stateless script. CloseBooks sleeps 99.9% of the week for pennies, wakes instantly whenever you finish a trip, close a monthly card statement, or hit its Monday 9:00 AM `weekly-close` Automation, remembers merchant rules you taught it months ago on its durable SQLite disk, bursts across 3 hardware-isolated Linux microVMs for ~12 seconds (`~$0.0018/run`), and goes right back to sleep.
 2. **Passing the "Why Not One Python Script?" Test:**
    - **Forensic necessity:** A naive single-VM script (`run pdftotext, fall back to tesseract only if blank`) *silently corrupts* real books because `02_hotel_scanner_app.pdf` (`$130.00` corrupt OCR stream) and `03_apex_design_invoice.pdf` (`$400.00` vector text missing a `+$85.00` raster stamp) are **not blank**. Only running **Lens A** and **Lens B** side-by-side on every file catches the `$135.00` in hidden discrepancies.
    - **Blast-radius & stage isolation:** Complex C/Perl/Poppler/Tesseract binary parsers (`pdftotext`, `pdftoppm`, `tesseract`, `qpdf`, `exiftool`) are notorious CVE surfaces. Running them inside zero-connector, `deny-all` worker microVMs and **wiping `cb-worker-a` via `sprite.restore` a second time before Stage-2 DuckDB reconciliation** guarantees a hostile PDF in Stage 1 can neither reach Box/internet nor taint Stage-2 ledger math.
