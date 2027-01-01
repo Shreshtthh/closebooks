@@ -477,7 +477,7 @@ def make_workbench_handler(orchestrator: CloseBooksOrchestrator) -> type[BaseHTT
                 200,
                 {
                     "app": "CloseBooks",
-                    "disclaimer": "Bookkeeping reconciliation & document organization only — not tax, legal, or accounting advice.",
+                    "disclaimer": "Bookkeeping reconciliation and document organization only, not tax, legal, or accounting advice.",
                     "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                     "bridge_attestation": {
                         "sprite": orchestrator.cfg.get("bridge_sprite"),
