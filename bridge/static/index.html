@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CloseBooks — Zero-Key Dual-Lens Year-End Book Closing on Fly.io Sprites 2 + Box</title>
+  <title>CloseBooks: Zero-Key Dual-Lens Receipt &amp; Book-Closing Agent on Fly.io Sprites 2 + Box</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
@@ -20,7 +20,7 @@
         <span class="pill pill-ok" id="pillWorkers">Workers: 0 Connectors (403)</span>
         <span class="pill pill-ok" id="pillEgress">Worker Egress: DENY-ALL</span>
         <span class="pill pill-info" id="pillBoots">VM Wipes: Ready</span>
-        <span class="pill pill-info" id="pillBoxVer">Box Output: —</span>
+        <span class="pill pill-info" id="pillBoxVer">Box Output: Pending</span>
         <button class="pill pill-btn" id="btnEvidence" type="button">curl /api/evidence</button>
       </div>
     </div>
@@ -30,7 +30,7 @@
     <!-- Hero Control Bar -->
     <section class="hero-card">
       <div class="hero-copy">
-        <h1>Close your 2026 books in Box—without trusting an AI to do math or touch your originals.</h1>
+        <h1>Reconcile your Box receipts, trips, and monthly or year-end books without trusting an AI to do math or touch your originals.</h1>
         <p class="hero-sub">
           Two internet-blocked Sprites 2 worker microVMs get wiped to golden checkpoints in parallel:
           <strong>Lens A</strong> parses raw digital streams while <strong>Lens B</strong> renders 200-DPI pages for per-token OCR cross-examination.
@@ -60,7 +60,7 @@
     <section class="pipeline-card">
       <div class="section-hdr">
         <h2>Live Multi-Sprite Execution Pipeline <span class="live-tag" id="pipelineStatusTag">IDLE</span></h2>
-        <span class="mono-dim" id="pipelineTimer">—</span>
+        <span class="mono-dim" id="pipelineTimer">0.0s</span>
       </div>
       <div class="stage-grid" id="stageGrid">
         <div class="stage-step" data-stage="box_sync">
@@ -127,17 +127,17 @@
       </div>
       <div class="kpi-card kpi-good">
         <div class="kpi-label">Receipt-Verified Matched</div>
-        <div class="kpi-value" id="kpiMatchedUsd">—</div>
+        <div class="kpi-value" id="kpiMatchedUsd">Pending</div>
         <div class="kpi-sub" id="kpiMatchedCount">Run audit to verify</div>
       </div>
       <div class="kpi-card kpi-warn">
         <div class="kpi-label">Documented Open Exceptions</div>
-        <div class="kpi-value" id="kpiExceptionsUsd">—</div>
+        <div class="kpi-value" id="kpiExceptionsUsd">Pending</div>
         <div class="kpi-sub" id="kpiExceptionsSub">Duplicates + missing receipts</div>
       </div>
       <div class="kpi-card" id="kpiVarianceCard">
         <div class="kpi-label">Unreviewed / Penny Variance</div>
-        <div class="kpi-value" id="kpiQuarantinedUsd">—</div>
+        <div class="kpi-value" id="kpiQuarantinedUsd">Pending</div>
         <div class="kpi-sub" id="kpiVarianceSub">$0.00 unexplained drift</div>
       </div>
     </section>
@@ -157,7 +157,7 @@
         <div class="rules-box">
           <div class="rules-hdr">
             <span class="rules-title">Durable SQLite Merchant Memory</span>
-            <span class="mono-dim" id="llmProviderBadge">Model: —</span>
+            <span class="mono-dim" id="llmProviderBadge">Model: Ready</span>
           </div>
           <div id="rulesContainer" class="rules-chips">
             <span class="chip-muted">No confirmed session rules yet</span>
@@ -195,7 +195,7 @@
     <section class="panel-card">
       <div class="section-hdr">
         <h2>Deterministic DuckDB Bank Statement Reconciliation (DECIMAL 12,2)</h2>
-        <span class="mono-dim" id="headlineBanner">—</span>
+        <span class="mono-dim" id="headlineBanner">Awaiting audit run</span>
       </div>
       <div class="table-wrap">
         <table class="ledger-table">
@@ -226,18 +226,18 @@
         <span class="badge badge-ok" id="gateVerdictBadge">Awaiting Run</span>
       </div>
       <div class="attest-grid" id="attestGrid">
-        <div class="attest-item"><span class="ak">Stage 1 Worker A Boot ID</span><code id="attBoot1A">—</code></div>
-        <div class="attest-item"><span class="ak">Stage 1 Worker B Boot ID</span><code id="attBoot1B">—</code></div>
-        <div class="attest-item"><span class="ak">Stage 2 Worker A Boot ID (Wiped)</span><code id="attBoot2A">—</code></div>
-        <div class="attest-item"><span class="ak">Worker Granted Connectors</span><code id="attConnCount">—</code></div>
-        <div class="attest-item"><span class="ak">Worker Box/LLM Gateway Probe</span><code id="att403">—</code></div>
-        <div class="attest-item"><span class="ak">Worker Direct Internet Egress</span><code id="attInternet">—</code></div>
+        <div class="attest-item"><span class="ak">Stage 1 Worker A Boot ID</span><code id="attBoot1A">Pending</code></div>
+        <div class="attest-item"><span class="ak">Stage 1 Worker B Boot ID</span><code id="attBoot1B">Pending</code></div>
+        <div class="attest-item"><span class="ak">Stage 2 Worker A Boot ID (Wiped)</span><code id="attBoot2A">Pending</code></div>
+        <div class="attest-item"><span class="ak">Worker Granted Connectors</span><code id="attConnCount">Pending</code></div>
+        <div class="attest-item"><span class="ak">Worker Box/LLM Gateway Probe</span><code id="att403">Pending</code></div>
+        <div class="attest-item"><span class="ak">Worker Direct Internet Egress</span><code id="attInternet">Pending</code></div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div><strong>Disclaimer:</strong> Bookkeeping reconciliation &amp; document organization only &mdash; not tax, legal, or accounting advice.</div>
+    <div><strong>Disclaimer:</strong> Bookkeeping reconciliation and document organization only, not tax, legal, or accounting advice.</div>
     <div class="footer-sub">Built on <strong>Fly.io Sprites 2</strong> (<code>Sprites-Api-Version: 2026-12-01</code>) with off-Sprite <strong>Box</strong> &amp; <strong>LLM</strong> Connectors for Hack-mas 2026.</div>
   </footer>
 
